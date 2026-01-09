@@ -1,0 +1,34 @@
+import nltk
+import re
+from nitk.corpus import wordnet
+from nltk.tokenize import word_tokenize
+from nltk.corpus import stopwords
+nltk.download('wordnet')
+nitk.download('punkt')
+nitk.download('stopwords')
+nltk.download('averaged_perceptron_tagger')
+def replace_words_with_synonyms_and_antonyms(text):
+tokens = word tokenize(text)
+token token.lower()
+if token not in stop, words and token.isalnum():
+synonyms []
+antonyms []
+for syn in wordnet.synsets(token):
+for I in syn.lemmas():
+synonyms.append(I.name())
+if l.antonyms():
+antonyms.append(l.antonyms()[0].name())
+if "not" in new tokens or "n't" in new_tokens:
+if antonyms:
+new_tokens.append(antonyms[0]) else:
+new_tokens.append(token) #keep the original word if no antonym
+elif synonyms:
+new_tokens.append(synonyms[0))
+else:
+new_tokens.append(token)
+else:
+new_tokens.append(token)
+return "".join(new_tokens)
+text = "This is not a good example. It is bad."
+replaced_text = replace_words_with_synonyms_and_antonyms(text)
+print(replaced_text)
